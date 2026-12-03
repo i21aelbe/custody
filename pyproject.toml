@@ -1,10 +1,19 @@
 [project]
 name = "custody"
-version = "0.1.0"
-description = "Add your description here"
+version = "0.1.1"
+description = "Partial-ownership manager for config files shared between you and your apps"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 authors = [
     { name = "Michael Ebert", email = "ebe@gmx.de" }
+]
+keywords = ["config", "dotfiles", "chezmoi", "sync"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: System :: Systems Administration",
 ]
 requires-python = ">=3.12"
 dependencies = [
@@ -15,6 +24,10 @@ dependencies = [
 
 [project.scripts]
 custody = "custody.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/i21aelbe/custody"
+Source = "https://github.com/i21aelbe/custody"
 
 [build-system]
 requires = ["uv_build>=0.11.17,<0.12.0"]

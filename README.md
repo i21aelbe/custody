@@ -1,5 +1,7 @@
 # custody
 
+> **Status: early alpha (0.1.x).** JSON configs work; Binary Plist support and the schema tooling are not implemented yet.
+
 **Partial-ownership manager for config files shared between you and your apps.**
 
 ## The problem
@@ -27,7 +29,6 @@ uv tool install custody
 ```sh
 custody sync              # sync all configured targets
 custody sync claude-desktop  # sync one target
-custody init <name>       # set up a new managed config interactively
 ```
 
 ## How it works
@@ -42,18 +43,13 @@ See [docs/concept.md](docs/concept.md) for a full explanation.
 
 ## Hooks
 
-Place executable shell scripts in a config subdir to run before or after a sync:
-
-```
-~/.config/custody/sidebar/
-  pre_sync.sh    # e.g. quit the app
-  post_sync.sh   # e.g. restart the app
-```
+Hooks are Python plugins (pluggy). Put a `customize.py` in a config subdir
+to run code around a sync; see `docs/examples/plugins/`.
 
 ## Format support
 
-- **JSON** — default
-- **Binary Plist** — for macOS apps (e.g. Sidebar)
+- **JSON** — supported
+- **Binary Plist** — planned (for macOS apps such as Sidebar)
 
 ## Requirements
 
