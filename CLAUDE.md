@@ -33,7 +33,13 @@ may be ported. Zero further investment in cz_partial_sync.
 All repo artifacts (code, comments, docs, commit messages, CLI text) must be
 in English. CLAUDE.md itself will be translated before the repo goes public.
 
-## First concrete use case: Sidebar (macOS)
+## Sidebar (macOS) — optional, undecided
+
+**Primary goal:** fully replace `cz_partial_sync` (Milestone 1). Whether custody
+gets Sidebar/Plist support is undecided: Sidebar has evolved since the findings
+below were made, and editing its config outside the app is explicitly an
+*unsupported* use case. Treat the notes below as historical research and
+re-verify before building on them.
 
 Sidebar is a Dock replacement that stores its config in a Binary Plist:
 `~/Library/Preferences/at.sidebar.Sidebar.plist`
@@ -100,7 +106,7 @@ Done and tested:
 - `cli.py` — `custody sync [name]`, plugin wiring, _SyncCore hookimpl
 
 Not yet implemented:
-- `PlistAdapter` — Binary Plist read/write (needed for Sidebar milestone)
+- `PlistAdapter` — Binary Plist read/write (only if Sidebar support is pursued)
 - `schema.py` — generate, validate, x-merge-key extraction
 - `custody generate-schema`, `custody migrate` CLI commands
 
@@ -164,7 +170,10 @@ Plist). custody already covers the same scope. Steps to close this out:
    "cz_partial function reached".
    Delete `cz_partial_sync.py` from shell-tools.
 
-### Milestone 2 — Sidebar support
+### Milestone 2 — Sidebar support (tentative, may be dropped)
+
+Only pursue if it still makes sense after Milestone 1; see the Sidebar section
+above.
 
 - `PlistAdapter` — Binary Plist + inner JSON-encoded byte values
 - Sidebar config subdir setup (`~/.config/custody/sidebar/`)
