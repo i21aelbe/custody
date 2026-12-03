@@ -120,6 +120,17 @@ chezmoi trigger optional via `run_onchange_after_custody.sh.tmpl`.
 
 ---
 
+## Releases
+
+- **0.1.0** on PyPI is an empty name-reservation placeholder (cannot be
+  overwritten). Never reuse that version number.
+- **0.1.1** (tag `v0.1.1`, 2026-12-03): first real release, JSON configs only.
+  Published after PyPI warned about name squatting (PEP 541).
+- Publish: `uv build && uv publish` (token in `UV_PUBLISH_TOKEN`).
+- Git: push as the private GitHub account `i21aelbe` via the SSH alias
+  `github-private` (remote `git@github-private:i21aelbe/custody.git`); repo-local
+  `user.email` is `ebe@gmx.de`. Never commit with the Bosch identity here.
+
 ## Milestones
 
 ### Milestone 1 — cz_partial replacement (next)
@@ -149,7 +160,8 @@ Plist). custody already covers the same scope. Steps to close this out:
 4. **Verify `find_configs`** iterates correctly over all dirs in the config
    base dir on real data.
 
-5. **Tag**: `git tag v0.1.0` with message "cz_partial function reached".
+5. **Tag**: `git tag v0.2.0` (0.1.x is taken, see Releases) with message
+   "cz_partial function reached".
    Delete `cz_partial_sync.py` from shell-tools.
 
 ### Milestone 2 — Sidebar support
@@ -157,7 +169,7 @@ Plist). custody already covers the same scope. Steps to close this out:
 - `PlistAdapter` — Binary Plist + inner JSON-encoded byte values
 - Sidebar config subdir setup (`~/.config/custody/sidebar/`)
 - SidebarPlugin via `customize.py` (example already in `docs/examples/plugins/`)
-- Tag: `v0.2.0`
+- Tag: `v0.3.0`
 
 ---
 
